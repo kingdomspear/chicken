@@ -1,0 +1,6 @@
+{
+  "name": "현풍닭칼국수 강남역삼점",
+  "description": "30년 전통의 진한 닭 육수와 쫄깃한 매일 아침 반죽하는 면발, 강남역삼 직장인들을 위한 최고의 닭칼국수 전문점 랜딩 페이지",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
