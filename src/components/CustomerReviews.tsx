@@ -1,89 +1,79 @@
 import { motion } from 'motion/react';
-import { Star, MessageSquare } from 'lucide-react';
-import { REVIEWS } from '../data';
+import { BadgeAlert, ClipboardList, PhoneCall, Users } from 'lucide-react';
+import { BRANCH_DATA, FAQS, OPERATIONS } from '../data';
+
+const icons = [PhoneCall, Users, ClipboardList, BadgeAlert];
 
 export default function CustomerReviews() {
   return (
-    <section id="customer-reviews" className="py-24 bg-[#FDFBF7] border-t border-b border-[#E5E1D8]/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16" id="reviews-header">
-          <div className="inline-flex items-center gap-1 bg-[#C41E3A]/5 text-[#C41E3A] px-3 py-1 rounded-full text-xs font-bold tracking-widest font-sans uppercase mb-4">
-            <MessageSquare size={11} className="text-[#C41E3A]" />
-            MEMBER EXPERIENCES
+    <section id="operations-guide" className="border-y border-[var(--color-line)]/60 bg-[var(--color-paper)] py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-16 max-w-2xl text-center">
+          <div className="mb-4 inline-flex items-center gap-1 rounded-full bg-[var(--color-accent)]/7 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-[var(--color-accent)]">
+            Practical operation guide
           </div>
-          <h3 className="text-3xl md:text-4xl font-bold text-[#333333] tracking-tight font-serif">
-            매장 방문 손님들이 직접 증명하는 <span className="text-[#C41E3A]">리얼 후기</span>
+          <h3 className="text-3xl font-bold tracking-tight text-[var(--color-ink)] md:text-4xl">
+            운영에 실제로 필요한 정보만
+            <span className="block text-[var(--color-accent)]">눈에 띄게 재배치했습니다</span>
           </h3>
-          <p className="mt-4 text-[#666666] text-sm md:text-base">
-            까다로운 강남 테헤란로 직장인 고객들의 입맛을 단번에 잡았습니다. 속 깊은 정수와 매운 겉절이의 황홀한 궁합!
+          <p className="mt-4 text-sm leading-7 text-[var(--color-muted)] md:text-base">
+            방문자에게는 빠른 판단 기준을, 매장에는 과도한 오해와 문의를 줄일 수 있는
+            구조를 목표로 했습니다. 예약, 단체, 포장, 주차 안내는 실제 응대 방식에 맞춰
+            표현했습니다.
           </p>
         </div>
 
-        {/* Reviews Cards List Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8" id="reviews-cards-grid">
-          {REVIEWS.map((rev, idx) => (
-            <motion.div
-              key={idx}
-              id={`review-card-${idx}`}
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: idx * 0.15 }}
-              whileHover={{ y: -4 }}
-              className="bg-white rounded-xl p-8 border border-[#E5E1D8]/80 shadow-sm flex flex-col justify-between h-full"
-            >
-              <div>
-                {/* 5 Stars Rating Indicator */}
-                <div className="flex gap-1 mb-5" id={`stars-indicator-${idx}`}>
-                  {[...Array(rev.rating)].map((_, sIdx) => (
-                    <Star
-                      key={sIdx}
-                      size={14}
-                      className="fill-amber-400 stroke-amber-400 text-amber-400"
-                    />
-                  ))}
-                </div>
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4">
+          {OPERATIONS.map((item, index) => {
+            const Icon = icons[index % icons.length];
 
-                {/* Review Text Body */}
-                <p className="text-[#555555] text-sm leading-relaxed mb-6 italic font-serif">
-                  &ldquo;{rev.text}&rdquo;
-                </p>
-              </div>
-
-              {/* Reviewer Details */}
-              <div className="flex items-center justify-between pt-4 border-t border-[#F2EDE2]">
-                <div>
-                  <h4 className="text-sm font-bold text-[#333333] font-serif">{rev.name}님</h4>
-                  <span className="text-[11px] text-[#8B8884] font-medium">{rev.role}</span>
+            return (
+              <motion.article
+                key={item.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+                className="flex h-full flex-col rounded-[28px] border border-[var(--color-line)] bg-white p-7 shadow-[0_20px_50px_-45px_rgba(36,29,27,0.5)]"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--color-paper-strong)] text-[var(--color-accent)]">
+                    <Icon size={20} />
+                  </div>
+                  <span className="rounded-full bg-[var(--color-accent)]/8 px-2.5 py-1 text-[10px] font-bold text-[var(--color-accent)]">
+                    {item.note}
+                  </span>
                 </div>
-                <span className="text-[10px] font-mono text-[#C41E3A] font-semibold bg-[#C41E3A]/5 px-2 py-0.5 rounded">
-                  {rev.date}
-                </span>
-              </div>
-            </motion.div>
-          ))}
+                <h4 className="mt-5 text-lg font-bold text-[var(--color-ink)]">{item.title}</h4>
+                <p className="mt-3 flex-grow text-sm leading-7 text-[var(--color-muted)]">{item.body}</p>
+              </motion.article>
+            );
+          })}
         </div>
 
-        {/* Real-time stats footer block */}
-        <div className="max-w-4xl mx-auto bg-white rounded-2xl border border-[#E5E1D8]/80 p-6 text-center mt-12 flex flex-col sm:flex-row justify-around items-center gap-4 shadow-sm" id="customer-stats">
-          <div>
-            <span className="text-2xl font-black text-[#C41E3A] font-mono">4.85<span className="text-xs text-[#8B8884] font-semibold"> / 5</span></span>
-            <p className="text-xs text-[#666666] mt-1 font-medium">네이버 플레이스 평점</p>
+        <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="rounded-[28px] border border-[var(--color-line)] bg-[#1f1a18] p-7 text-white">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ead8c1]">Store note</p>
+            <h4 className="mt-3 text-2xl font-bold">웹 페이지가 해야 할 일과 하지 말아야 할 일</h4>
+            <div className="mt-5 space-y-3 text-sm leading-7 text-white/75">
+              <p>{BRANCH_DATA.reservationGuide}</p>
+              <p>{BRANCH_DATA.groupGuide}</p>
+              <p>{BRANCH_DATA.takeoutGuide}</p>
+              <p>{BRANCH_DATA.parkingGuide}</p>
+            </div>
           </div>
-          <div className="hidden sm:block w-px h-8 bg-[#E5E1D8]/60" />
-          <div>
-            <span className="text-2xl font-black text-[#333333] font-mono">18,500<span className="text-xs text-[#8B8884] font-semibold">개 +</span></span>
-            <p className="text-xs text-[#666666] mt-1 font-medium">누적 주문 그릇수</p>
-          </div>
-          <div className="hidden sm:block w-px h-8 bg-[#E5E1D8]/60" />
-          <div>
-            <span className="text-2xl font-black text-[#333333] font-mono">94%</span>
-            <p className="text-xs text-[#666666] mt-1 font-medium">강남역삼 인근 재방문의사</p>
+
+          <div className="rounded-[28px] border border-[var(--color-line)] bg-[var(--color-paper-strong)] p-7">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--color-accent)]">FAQ</p>
+            <div className="mt-4 space-y-4">
+              {FAQS.map((item) => (
+                <div key={item.question} className="rounded-2xl border border-[var(--color-line)] bg-white p-4">
+                  <h5 className="text-sm font-bold text-[var(--color-ink)]">{item.question}</h5>
+                  <p className="mt-2 text-sm leading-6 text-[var(--color-muted)]">{item.answer}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-
       </div>
     </section>
   );

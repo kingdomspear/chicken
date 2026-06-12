@@ -7,18 +7,47 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Custom Fine-Tune Keyframe Animations and Styles */
+:root {
+  --color-cream: #f7f1e8;
+  --color-paper: #fffdf8;
+  --color-paper-strong: #fff8ef;
+  --color-ink: #241d1b;
+  --color-muted: #6b625b;
+  --color-line: #e5d8c8;
+  --color-accent: #b91c2f;
+  --color-accent-deep: #8f1524;
+  --color-leaf: #2d6a4f;
+}
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    background-color: #FDFBF7; /* Pure warm cream background --cream */
-    color: #333333; /* Soft rich charcoal --charcoal */
+    background:
+      radial-gradient(circle at top left, rgba(185, 28, 47, 0.08), transparent 32%),
+      radial-gradient(circle at top right, rgba(45, 106, 79, 0.08), transparent 28%),
+      linear-gradient(180deg, #f8f3ec 0%, #f7f1e8 100%);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
 }
 
-/* Custom Utilities for responsive heights */
 @utility aspect-4\/3 {
   aspect-ratio: 4 / 3;
 }
@@ -27,11 +56,11 @@
   transition-duration: 500ms;
 }
 
-/* Rotate Slow Animation for Compass icon */
 @keyframes spin-slow {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -41,20 +70,19 @@
   animation: spin-slow 20s linear infinite;
 }
 
-/* Clean Custom Scrollbar styling for a tailored editorial feel */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FCFAF5;
+  background: #f6f0e7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #EAD8C1;
+  background: #d6c2af;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C41E3A;
+  background: var(--color-accent);
 }

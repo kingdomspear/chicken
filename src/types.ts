@@ -6,7 +6,9 @@ export interface MenuItem {
   price: string;
   imageUrl: string;
   tags: string[];
-  isPopular?: boolean;
+  bestFor: string;
+  detail: string;
+  isSignature?: boolean;
 }
 
 export interface ReservationData {
@@ -31,4 +33,27 @@ export interface BranchInfo {
     lastOrder: string;
   };
   notice: string;
+  reservationGuide: string;
+  groupGuide: string;
+  parkingGuide: string;
+  takeoutGuide: string;
+  transitGuide: string;
+}
+
+export interface ExtraMenuItem {
+  name: string;
+  price: string;
+  description: string;
+}
+
+export interface OperationItem {
+  id: string;
+  title: string;
+  body: string;
+  note: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
 }
